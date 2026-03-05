@@ -1,16 +1,16 @@
 ﻿:root {
-  --bg: #0b1220;
-  --bg-soft: #111a2d;
-  --surface: #f6f9fc;
-  --surface-2: #eaf1f8;
-  --text: #0f1a2a;
+  --bg: #ffffff;
+  --bg-soft: #f4f4f6;
+  --surface: #ffffff;
+  --surface-2: #f2f3f6;
+  --text: #202124;
   --text-light: #f4f7fb;
-  --primary: #1e88e5;
-  --accent: #ff6f3d;
+  --primary: #7b1e3a;
+  --accent: #a62b4f;
   --success: #1f9d55;
   --warning: #f4b400;
   --danger: #d93025;
-  --shadow: 0 14px 40px rgba(2, 18, 40, 0.16);
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
   --radius: 18px;
 }
 
@@ -25,9 +25,7 @@ body {
   min-height: 100%;
   font-family: "Manrope", "Segoe UI", sans-serif;
   color: var(--text);
-  background: radial-gradient(circle at 15% 20%, #16345f 0%, transparent 45%),
-    radial-gradient(circle at 85% 5%, #1c4c8f 0%, transparent 40%),
-    linear-gradient(170deg, #09101c 0%, #0f1f35 50%, #09101a 100%);
+  background: #ffffff;
 }
 
 h1,
@@ -55,8 +53,8 @@ a {
   top: 0;
   z-index: 20;
   backdrop-filter: blur(10px);
-  background: rgba(7, 15, 29, 0.88);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, #5a0f24, #7b1e3a);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .topbar-inner {
@@ -93,8 +91,8 @@ a {
 
 .nav-link:hover,
 .nav-link.active {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .container {
@@ -103,8 +101,8 @@ a {
 }
 
 .hero {
-  color: var(--text-light);
-  padding: 64px 0 40px;
+  color: var(--text);
+  padding: 56px 0 32px;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 24px;
@@ -121,7 +119,7 @@ a {
   margin: 0;
   max-width: 58ch;
   font-size: 1.05rem;
-  color: rgba(245, 249, 255, 0.88);
+  color: #4f565d;
 }
 
 .hero-cards {
@@ -130,8 +128,8 @@ a {
 }
 
 .hero-card {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #ffffff;
+  border: 1px solid #e2d8dd;
   border-radius: var(--radius);
   padding: 18px;
 }
@@ -139,11 +137,11 @@ a {
 .hero-card strong {
   display: block;
   margin-bottom: 8px;
-  color: #fff;
+  color: #3a1021;
 }
 
 .hero-card span {
-  color: rgba(244, 247, 251, 0.87);
+  color: #59636f;
   font-size: 0.96rem;
 }
 
@@ -174,34 +172,35 @@ a {
 
 .btn-primary {
   color: #fff;
-  background: linear-gradient(135deg, #1d8ae8, #0f6ec1);
-  box-shadow: 0 12px 24px rgba(26, 127, 211, 0.35);
+  background: linear-gradient(135deg, #7b1e3a, #5a0f24);
+  box-shadow: 0 10px 22px rgba(123, 30, 58, 0.35);
 }
 
 .btn-accent {
   color: #fff;
-  background: linear-gradient(135deg, #ff7f45, #ef5a2b);
-  box-shadow: 0 12px 24px rgba(240, 103, 53, 0.35);
+  background: linear-gradient(135deg, #a62b4f, #851f3f);
+  box-shadow: 0 10px 22px rgba(140, 34, 66, 0.35);
 }
 
 .btn-outline {
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid #7b1e3a;
   background: transparent;
-  color: #fff;
+  color: #7b1e3a;
 }
 
 .btn-neutral {
   color: var(--text);
   background: #fff;
-  border: 1px solid #d6dfeb;
+  border: 1px solid #c8c9ce;
 }
 
 .section {
-  margin: 26px auto;
+  margin: 24px auto;
   padding: 30px;
   background: var(--surface);
   border-radius: 22px;
   box-shadow: var(--shadow);
+  border: 1px solid #ececef;
 }
 
 .section-title {
@@ -211,7 +210,7 @@ a {
 
 .section-subtitle {
   margin-top: 0;
-  color: #4b607a;
+  color: #4b5563;
 }
 
 .metrics {
@@ -225,17 +224,17 @@ a {
   padding: 14px;
   border-radius: 14px;
   background: linear-gradient(180deg, var(--surface), var(--surface-2));
-  border: 1px solid #d9e5f2;
+  border: 1px solid #d9dbe2;
 }
 
 .metric strong {
   display: block;
-  color: #173a64;
+  color: #3a1021;
   font-size: 1.18rem;
 }
 
 .metric span {
-  color: #4f6480;
+  color: #4f5965;
   font-size: 0.9rem;
 }
 
@@ -250,14 +249,14 @@ label {
   font-size: 0.9rem;
   font-weight: 700;
   margin-bottom: 6px;
-  color: #223a57;
+  color: #323943;
 }
 
 input,
 select,
 textarea {
   width: 100%;
-  border: 1px solid #cad7e7;
+  border: 1px solid #ced2da;
   border-radius: 10px;
   padding: 11px 12px;
   background: #fff;
@@ -271,7 +270,7 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.18);
+  box-shadow: 0 0 0 3px rgba(123, 30, 58, 0.16);
 }
 
 .form-row {
@@ -313,7 +312,7 @@ textarea:focus {
   width: 100%;
   height: 14px;
   border-radius: 999px;
-  background: #dce7f3;
+  background: #dce1ea;
   overflow: hidden;
 }
 
@@ -328,7 +327,7 @@ textarea:focus {
   display: flex;
   justify-content: space-between;
   margin-top: 8px;
-  color: #385473;
+  color: #47505b;
   font-size: 0.9rem;
 }
 
@@ -340,10 +339,10 @@ textarea:focus {
 
 .exercise-card {
   background: #fff;
-  border: 1px solid #d6e0ec;
+  border: 1px solid #d8dbe2;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(18, 41, 68, 0.11);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
   animation: cardIn 0.45s ease both;
 }
 
@@ -352,7 +351,7 @@ textarea:focus {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  background: linear-gradient(135deg, #d4e4f5, #f0f7ff);
+  background: linear-gradient(135deg, #eceef3, #f7f7f8);
   filter: grayscale(1) saturate(0) contrast(1.16) brightness(0.9);
 }
 
@@ -381,20 +380,20 @@ textarea:focus {
 .pill {
   border-radius: 999px;
   padding: 4px 10px;
-  background: #edf4fb;
-  color: #274a74;
+  background: #f0f1f4;
+  color: #3b4350;
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .detail {
   margin: 0 0 8px;
-  color: #2d4665;
+  color: #3f4854;
   font-size: 0.92rem;
 }
 
 .detail b {
-  color: #0f2b4b;
+  color: #21252c;
 }
 
 .card-actions {
@@ -428,18 +427,19 @@ textarea:focus {
 .table th,
 .table td {
   padding: 10px;
-  border-bottom: 1px solid #d8e4f2;
+  border-bottom: 1px solid #e0e2e8;
   text-align: left;
 }
 
 .table th {
-  background: #edf4fb;
-  color: #1e3f66;
+  background: #f3f4f7;
+  color: #2f3640;
 }
 
 .footer {
   margin-top: auto;
-  color: rgba(246, 250, 255, 0.78);
+  color: #f3f3f3;
+  background: #2f3136;
   text-align: center;
   padding: 28px 0;
   font-size: 0.85rem;
@@ -448,18 +448,19 @@ textarea:focus {
 .empty-state {
   padding: 26px;
   border-radius: 14px;
-  border: 2px dashed #b8cce3;
+  border: 2px dashed #cfd5df;
   text-align: center;
-  background: #f3f8fe;
-  color: #304d71;
+  background: #f8f9fb;
+  color: #414955;
 }
 
 .kicker {
   display: inline-block;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: #7b1e3a;
+  border: 1px solid #7b1e3a;
+  color: #fff;
   margin-bottom: 10px;
   font-size: 0.82rem;
   font-weight: 700;
@@ -472,6 +473,7 @@ textarea:focus {
   display: grid;
   place-items: center;
   padding: 20px;
+  background: #fff;
 }
 
 .auth-card {
@@ -480,11 +482,12 @@ textarea:focus {
   border-radius: 20px;
   background: var(--surface);
   box-shadow: var(--shadow);
+  border: 1px solid #e8eaee;
 }
 
 .auth-kicker {
   color: #fff;
-  background: linear-gradient(135deg, #1e88e5, #0f6ec1);
+  background: linear-gradient(135deg, #7b1e3a, #5a0f24);
   border: none;
 }
 
@@ -499,9 +502,9 @@ textarea:focus {
   padding: 8px 12px;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #eaf5ff;
-  background: rgba(30, 136, 229, 0.28);
-  border: 1px solid rgba(165, 212, 255, 0.45);
+  color: #fff0f4;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .logout-btn {
@@ -510,10 +513,10 @@ textarea:focus {
 
 .video-proof-box {
   margin-top: 12px;
-  border: 1px dashed #bed1e6;
+  border: 1px dashed #c8ccd6;
   border-radius: 12px;
   padding: 10px;
-  background: #f7fbff;
+  background: #f8f9fb;
 }
 
 .video-proof-label {
@@ -528,6 +531,15 @@ textarea:focus {
   max-height: 220px;
 }
 
+.proof-image {
+  width: 100%;
+  border-radius: 10px;
+  margin: 8px 0;
+  border: 1px solid #d9dce2;
+  object-fit: cover;
+  max-height: 220px;
+}
+
 .proof-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -535,7 +547,7 @@ textarea:focus {
 }
 
 .proof-card {
-  border: 1px solid #d6e3f2;
+  border: 1px solid #d6d9e0;
   border-radius: 12px;
   padding: 12px;
   background: #fff;

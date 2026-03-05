@@ -70,15 +70,19 @@ function renderReport() {
 
   const rows = plan
     .map(
-      (item, idx) => `
+      (item, idx) => {
+        const hasProof = proofMap.has(item.id);
+        return `
       <tr>
         <td>${idx + 1}</td>
         <td>${escapeHtml(item.name)}</td>
         <td>${item.sets}</td>
         <td>${item.reps} ${escapeHtml(item.unit)}</td>
         <td>${item.done ? "Выполнено" : "Не выполнено"}</td>
+        <td>${hasProof ? "Есть" : "Нет"}</td>
       </tr>
-    `,
+    `;
+      },
     )
     .join("");
 
@@ -91,33 +95,34 @@ function renderReport() {
           <th>Подходы</th>
           <th>Повторения</th>
           <th>Статус</th>
+          <th>Доказательство</th>
         </tr>
       </thead>
       <tbody>${rows}</tbody>
     </table>
   `;
 
-  renderVideoProofs(plan);
+  renderProofs(plan);
 }
 
-function renderVideoProofs(plan) {
+function renderProofs(plan) {
   const cards = plan
     .map((exercise) => {
       const proof = proofMap.get(exercise.id);
       return `
         <article class="proof-card">
           <h3>${escapeHtml(exercise.name)}</h3>
-          <p class="detail"><b>Статус:</b> ${proof ? "Видео загружено" : "Видео отсутствует"}</p>
+          <p class="detail"><b>Статус:</b> ${proof ? "Доказательство загружено" : "Доказательство отсутствует"}</p>
           ${proof ? `<p class="detail"><b>Файл:</b> ${escapeHtml(proof.name)} (${formatMb(proof.size)} МБ)</p>` : ""}
-          ${proof ? `<video class="proof-video" src="${proof.url}" controls preload="metadata"></video>` : ""}
+          ${renderProofPreview(proof)}
         </article>
       `;
     })
     .join("");
 
   videoProofWrap.innerHTML = `
-    <h2 class="section-title" style="margin-top: 18px;">Видео-доказательства выполнения</h2>
-    <p class="section-subtitle">Студент загружает видео по каждому упражнению, преподаватель проверяет при подтверждении.</p>
+    <h2 class="section-title" style="margin-top: 18px;">Фото/видео-доказательства выполнения</h2>
+    <p class="section-subtitle">Студент загружает фото или видео по каждому упражнению, преподаватель проверяет при подтверждении.</p>
     <div class="proof-grid">${cards}</div>
   `;
 }
@@ -141,10 +146,19 @@ function handleTeacherConfirm(event) {
     return;
   }
 
+  const status = document.querySelector("#confirmCheck").value;
+  if (status === "confirmed") {
+    const missingDone = state.plan.some((item) => !item.done);
+    const missingProof = state.plan.some((item) => !proofMap.has(item.id));
+    if (missingDone || missingProof) {
+      alert("Нельзя подтвердить: не все упражнения выполнены или отсутствуют фото/видео-доказательства.");
+      return;
+    }
+  }
+
   const teacher = document.querySelector("#confirmTeacher").value.trim();
   const date = document.querySelector("#confirmDate").value;
   const comment = document.querySelector("#confirmComment").value.trim();
-  const status = document.querySelector("#confirmCheck").value;
 
   state.confirmation = {
     teacher,
@@ -202,22 +216,22 @@ function handlePdfDownload() {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
     const progress = getProgress(state.plan);
-    const uploadedVideos = proofMap.size;
+    const uploadedProofs = proofMap.size;
 
     doc.setFontSize(16);
-    doc.text("SportMakeup Report", 14, 18);
+    doc.text("Отчёт: Алматинский государственный политехнический колледж", 14, 18);
     doc.setFontSize(11);
     doc.text(`Student: ${state.student.fullName}`, 14, 28);
     doc.text(`Group: ${state.student.group}`, 14, 35);
     doc.text(`Teacher: ${state.student.teacher}`, 14, 42);
     doc.text(`Progress: ${progress.percent}% (${progress.completed}/${progress.total})`, 14, 49);
-    doc.text(`Video proofs: ${uploadedVideos}`, 14, 56);
+    doc.text(`Proofs: ${uploadedProofs}`, 14, 56);
 
     let y = 68;
     state.plan.forEach((item, idx) => {
-      const hasVideo = proofMap.has(item.id) ? "video" : "no video";
+      const hasProof = proofMap.has(item.id) ? "proof" : "no proof";
       doc.text(
-        `${idx + 1}. ${item.name} | ${item.sets} sets | ${item.reps} ${item.unit} | ${item.done ? "done" : "pending"} | ${hasVideo}`,
+        `${idx + 1}. ${item.name} | ${item.sets} sets | ${item.reps} ${item.unit} | ${item.done ? "done" : "pending"} | ${hasProof}`,
         14,
         y,
       );
@@ -259,6 +273,22 @@ async function refreshProofMap() {
   }
 }
 
+function renderProofPreview(proof) {
+  if (!proof) {
+    return "";
+  }
+
+  if (proof.type.startsWith("image/")) {
+    return `<img class="proof-image" src="${proof.url}" alt="Фото-доказательство" loading="lazy" />`;
+  }
+
+  if (proof.type.startsWith("video/")) {
+    return `<video class="proof-video" src="${proof.url}" controls preload="metadata"></video>`;
+  }
+
+  return `<p class="detail">Формат файла: ${escapeHtml(proof.type || "неизвестно")}</p>`;
+}
+
 function revokeProofUrls() {
   proofUrls.forEach((url) => URL.revokeObjectURL(url));
   proofUrls = [];
@@ -271,3 +301,4 @@ function formatMb(size) {
 function containsCyrillic(value) {
   return /[\u0400-\u04FF]/u.test(JSON.stringify(value));
 }
+
