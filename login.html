@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход в систему — SportMakeup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <main class="auth-wrapper">
+      <section class="auth-card">
+        <span class="kicker auth-kicker">SportMakeup</span>
+        <h1 class="section-title">Вход в систему</h1>
+        <p class="section-subtitle">
+          Войдите как студент или преподаватель.
+        </p>
+
+        <form id="login-form" novalidate>
+          <div class="form-row">
+            <label for="username">Логин</label>
+            <input id="username" name="username" type="text" required placeholder="admin или student" />
+          </div>
+          <div class="form-row">
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" required placeholder="admin или student" />
+          </div>
+          <p class="detail" style="margin-bottom: 8px;">
+            Учитель: <b>admin/admin</b> • Студент: <b>student/student</b>
+          </p>
+          <p id="login-error" class="auth-error" hidden>Неверный логин или пароль.</p>
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit">Войти</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

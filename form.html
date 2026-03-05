@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ввод данных — SportMakeup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="index.html">SportMakeup</a>
+          <nav class="nav-links">
+            <a class="nav-link" href="index.html">Главная</a>
+            <a class="nav-link active" href="form.html">Ввод данных</a>
+            <a class="nav-link" href="exercises.html">Упражнения</a>
+            <a class="nav-link" href="report.html">Отчёт</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="section">
+          <h1 class="section-title">Данные студента и генерация отработки</h1>
+          <p class="section-subtitle">
+            Заполните форму. Система автоматически создаст персональный список упражнений по вашим баллам и
+            пропускам.
+          </p>
+
+          <form id="student-form" novalidate>
+            <div class="grid-2">
+              <div class="form-row">
+                <label for="fullName">ФИО студента</label>
+                <input id="fullName" name="fullName" type="text" required placeholder="Иванов Иван Иванович" />
+              </div>
+              <div class="form-row">
+                <label for="group">Учебная группа</label>
+                <input id="group" name="group" type="text" required placeholder="ИС-21-1" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-row">
+                <label for="teacher">Преподаватель</label>
+                <input id="teacher" name="teacher" type="text" required placeholder="Петрова Н.А." />
+              </div>
+              <div class="form-row">
+                <label for="missedClasses">Количество пропущенных занятий</label>
+                <input id="missedClasses" name="missedClasses" type="number" min="0" step="1" required value="1" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-row">
+                <label for="score">Баллы по дисциплине (0-100)</label>
+                <input id="score" name="score" type="number" min="0" max="100" step="1" required value="80" />
+              </div>
+              <div class="form-row">
+                <label for="scoreHint">Уровень нагрузки</label>
+                <input id="scoreHint" name="scoreHint" type="text" disabled value="Средняя нагрузка (2-3 упражнения)" />
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button class="btn btn-primary" type="submit">Сгенерировать список отработки</button>
+              <a class="btn btn-neutral" href="exercises.html">Открыть текущий список</a>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="footer">SportMakeup • Персональная цифровая отработка</footer>
+    </div>
+
+    <script type="module" src="js/auth-guard.js"></script>
+    <script type="module" src="js/form.js"></script>
+  </body>
+</html>

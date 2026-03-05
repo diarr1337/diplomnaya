@@ -1,0 +1,61 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Упражнения — SportMakeup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="index.html">SportMakeup</a>
+          <nav class="nav-links">
+            <a class="nav-link" href="index.html">Главная</a>
+            <a class="nav-link" href="form.html">Ввод данных</a>
+            <a class="nav-link active" href="exercises.html">Упражнения</a>
+            <a class="nav-link" href="report.html">Отчёт</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="section">
+          <h1 class="section-title">Список упражнений для отработки</h1>
+          <p class="section-subtitle" id="student-summary">
+            Сначала заполните данные студента на странице ввода.
+          </p>
+
+          <div class="progress-box" id="progressBox" hidden>
+            <div class="progress-track">
+              <div class="progress-value" id="progressValue"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="progressText">0% выполнено</span>
+              <span id="progressCount">0/0</span>
+            </div>
+          </div>
+
+          <div class="form-footer hide-on-print" style="margin-bottom: 10px;">
+            <a class="btn btn-neutral" href="form.html">Обновить данные</a>
+            <a class="btn btn-accent" href="report.html">Перейти к отчёту</a>
+          </div>
+
+          <div id="cardsContainer" class="cards-grid"></div>
+        </section>
+      </main>
+
+      <footer class="footer">SportMakeup • Техника, безопасность и контроль выполнения</footer>
+    </div>
+
+    <script type="module" src="js/auth-guard.js"></script>
+    <script type="module" src="js/exercises.js"></script>
+  </body>
+</html>

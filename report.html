@@ -1,0 +1,95 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Отчёт — SportMakeup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="index.html">SportMakeup</a>
+          <nav class="nav-links">
+            <a class="nav-link" href="index.html">Главная</a>
+            <a class="nav-link" href="form.html">Ввод данных</a>
+            <a class="nav-link" href="exercises.html">Упражнения</a>
+            <a class="nav-link active" href="report.html">Отчёт</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="section" id="reportArea">
+          <h1 class="section-title">Отчёт о выполнении отработки</h1>
+          <p class="section-subtitle" id="reportSubtitle">Отчёт формируется на основе данных студента и отмеченных упражнений.</p>
+
+          <div id="reportMeta"></div>
+          <div id="reportTableWrap"></div>
+          <div id="videoProofWrap"></div>
+
+          <div class="form-footer hide-on-print">
+            <button class="btn btn-primary" id="downloadPdfBtn" type="button">Скачать список отработки в PDF</button>
+            <a class="btn btn-neutral" href="exercises.html">Вернуться к упражнениям</a>
+          </div>
+        </section>
+
+        <section class="section hide-on-print" data-role-only="teacher">
+          <h2 class="section-title">Подтверждение преподавателем</h2>
+          <p class="section-subtitle">После проверки преподаватель может подтвердить выполнение отработки.</p>
+
+          <form id="teacher-confirm-form" novalidate>
+            <div class="grid-2">
+              <div class="form-row">
+                <label for="confirmTeacher">ФИО преподавателя</label>
+                <input id="confirmTeacher" type="text" required placeholder="Петрова Н.А." />
+              </div>
+              <div class="form-row">
+                <label for="confirmDate">Дата подтверждения</label>
+                <input id="confirmDate" type="date" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="confirmComment">Комментарий преподавателя</label>
+              <textarea id="confirmComment" rows="3" placeholder="Краткое заключение по выполнению"></textarea>
+            </div>
+
+            <div class="form-row">
+              <label for="confirmCheck">Статус</label>
+              <select id="confirmCheck" required>
+                <option value="">Выберите статус</option>
+                <option value="confirmed">Подтверждаю выполнение</option>
+                <option value="revision">Нужно доработать</option>
+              </select>
+            </div>
+
+            <div class="form-footer">
+              <button class="btn btn-accent" type="submit">Сохранить подтверждение</button>
+            </div>
+          </form>
+
+          <div id="teacherStatus" style="margin-top: 10px;"></div>
+        </section>
+
+        <section class="section hide-on-print" data-role-only="student">
+          <h2 class="section-title">Проверка преподавателем</h2>
+          <p class="section-subtitle">Вы вошли как студент. Подтверждение отработки доступно только преподавателю.</p>
+        </section>
+      </main>
+
+      <footer class="footer">SportMakeup • Отчётность и подтверждение выполнения</footer>
+    </div>
+
+    <script type="module" src="js/auth-guard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script type="module" src="js/report.js"></script>
+  </body>
+</html>
