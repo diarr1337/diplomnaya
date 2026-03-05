@@ -1,4 +1,5 @@
-﻿import { getAppData, normalizeAppData, saveAppData } from "./storage.js";
+﻿import { getAuth } from "./auth.js";
+import { getAppData, normalizeAppData, saveAppData } from "./storage.js";
 import { clearAllVideoProofs } from "./video-store.js";
 
 const SCORE_BANDS = [
@@ -16,6 +17,12 @@ const scoreHintInput = document.querySelector("#scoreHint");
 init();
 
 function init() {
+  const auth = getAuth();
+  if (!auth || auth.role !== "teacher") {
+    window.location.href = "index.html";
+    return;
+  }
+
   hydrateForm();
   updateScoreHint(Number(scoreInput.value));
 

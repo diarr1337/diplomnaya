@@ -2,9 +2,19 @@
 
 const auth = requireAuth();
 if (auth) {
+  enforcePageRole(auth.role);
   document.body.dataset.role = auth.role;
   injectUserControls(auth);
   applyRoleVisibility(auth.role);
+}
+
+function enforcePageRole(role) {
+  const requiredRole = document.body.dataset.pageRole;
+  if (!requiredRole || requiredRole === role) {
+    return;
+  }
+
+  window.location.href = "index.html";
 }
 
 function injectUserControls(user) {
